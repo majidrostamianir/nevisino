@@ -94,7 +94,7 @@ class Index extends Component
             'is_ghesti'   => $isGhesti,
             'is_bot'      => (bool) $item->is_bot,
             'ip'          => english_to_persian_num($item->ip),
-            'created_at'  => english_to_persian_num(verta($item->created_at)->format('m/d#H:i:s')),
+            'created_at'  => english_to_persian_num(verta($item->created_at)->format('m/d~H:i:s')),
 
             'link_color'   => $linkColor,
             'clean_url'    => $cleanUrl,
