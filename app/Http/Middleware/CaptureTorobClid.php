@@ -15,16 +15,24 @@ class CaptureTorobClid
         }
 
         $clid    = substr((string) $request->query('torob_clid'), 0, 100);
-        $host    = strtolower(preg_replace('/^www\./', '', $request->getHost()));
-        $domain  = config('session.domain'); // .nevisino.ir
+        $host = strtolower(preg_replace('/^www\./', '', $request->getHost()));
+
+        $allowedHosts = [
+            'nevisino.ir',
+            'ghesti.nevisino.ir',
+        ];
+
+        if (!in_array($host, $allowedHosts, true)) {
+            return $next($request);
+        }
+
+        $domain = config('session.domain');
         $secure  = $request->isSecure();
-        $minutes = 60 * 24 * 7;
+        $minutes = 60 * 24 * 7 ;
 
         $existingClid   = $request->cookie('torob_clid');
         $existingDomain = $request->cookie('torob_shop_domain');
 
-        // فقط در کلیک جدید یا وقتی کوکی دامنه وجود ندارد، دامنه را ست کن.
-        // اگر همان کلیک روی ساب‌دامین دیگر ادامه پیدا کرد، صاحب اصلی کلیک حفظ می‌شود.
         $shouldSetDomain = !$existingDomain || $existingClid !== $clid;
 
         cookie()->queue(cookie(
