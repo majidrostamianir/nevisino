@@ -1,194 +1,7 @@
 @push('editor')
     <style>
-        .nav-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 4px 12px;
-            text-decoration: none;
-            color: white;
-            transition: all 0.3s ease;
-            min-width: 0;
-            width: 100%;
-        }
-
-        .nav-btn:hover:not(.disabled) {
-            background-color: rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-        }
-
-        .nav-btn.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .nav-btn .label {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            min-width: 0;
-        }
-
-        .icon {
-            font-size: 18px;
-            line-height: 1;
-            flex-shrink: 0;
-        }
-
-        /* استایل برای کامبوباکس جستجو */
-        .searchable-select {
-            position: relative;
-        }
-
-        .searchable-select .dropdown-menu {
-            position: absolute;
-            z-index: 50;
-            width: 100%;
-            margin-top: 4px;
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 1rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            max-height: 200px;
-            overflow: hidden;
-        }
-
-        .searchable-select .dropdown-search {
-            padding: 8px;
-            border-bottom: 1px solid #f3f4f6;
-        }
-
-        .searchable-select .dropdown-search input {
-            width: 100%;
-            border-radius: 0.75rem;
-            border: 1px solid #e5e7eb;
-            padding: 6px 12px;
-            font-size: 0.875rem;
-            outline: none;
-        }
-
-        .searchable-select .dropdown-search input:focus {
-            border-color: #8B5CF6;
-            ring: 1px solid #8B5CF6;
-        }
-
-        .searchable-select .dropdown-options {
-            overflow-y: auto;
-            max-height: 150px;
-        }
-
-        .searchable-select .dropdown-options .option-item {
-            padding: 8px 16px;
-            cursor: pointer;
-            font-size: 0.875rem;
-            transition: all 0.15s;
-        }
-
-        .searchable-select .dropdown-options .option-item:hover {
-            background-color: #f3f4f6;
-        }
-
-        .searchable-select .dropdown-options .option-item.selected {
-            background-color: #EDE9FE;
-            color: #5B21B6;
-        }
-
-        .searchable-select .dropdown-options .no-result {
-            padding: 8px 16px;
-            text-align: center;
-            color: #9CA3AF;
-            font-size: 0.875rem;
-        }
-
-        .searchable-select .selected-display {
-            width: 100%;
-            border-radius: 1rem;
-            border: 1px solid #e5e7eb;
-            padding: 8px 12px;
-            background: white;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.875rem;
-        }
-
-        .searchable-select .selected-display:focus {
-            border-color: #8B5CF6;
-            ring: 1px solid #8B5CF6;
-        }
-
-        .searchable-select .selected-display .arrow {
-            transition: transform 0.2s;
-        }
-
-        .searchable-select .selected-display .arrow.open {
-            transform: rotate(180deg);
-        }
-
-        .price-history {
-            font-size: 0.7rem;
-            color: #6B7280;
-            margin-top: 2px;
-            padding-right: 8px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 8px;
-        }
-
-        .price-history span {
-            background: #F3F4F6;
-            padding: 1px 8px;
-            border-radius: 12px;
-        }
-
-        .html-editor-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 42px;
-            height: 34px;
-            padding: 0 10px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            background: #ffffff;
-            color: #374151;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .html-editor-btn:hover {
-            background: #f3f4f6;
-            border-color: #9ca3af;
-        }
-
-        .html-editor-btn:active {
-            transform: scale(0.96);
-        }
-
-        .html-editor {
-            width: 100%;
-            min-height: 260px;
-            padding: 16px;
-            border: 1px solid #d1d5db;
-            border-radius: 12px;
-            background: #f9fafb;
-            color: #1f2937;
-            font-family: Consolas, Monaco, "Courier New", monospace;
-            font-size: 14px;
-            line-height: 1.8;
-            resize: vertical;
-            outline: none;
-            direction: rtl;
-            text-align: right;
-            transition: all 0.15s ease;
-        }
-
-        .html-editor:focus {
-            border-color: transparent;
-            box-shadow: 0 0 0 2px rgb(196 181 253);
+        [x-cloak] {
+            display: none !important;
         }
     </style>
 @endpush
@@ -205,19 +18,21 @@
 
         <div class="bg-gray-400 rounded-2xl px-2 py-1 text-white min-w-0 max-w-[45%]">
             <a href="{{ $prevProduct ? route('admin.product.save', $prevProduct->id) : '#' }}"
-               class="nav-btn prev {{ !$prevProduct ? 'disabled' : '' }}"
+               class="inline-flex items-center gap-2 w-full px-3 py-1 text-white no-underline transition-all duration-300 min-w-0
+                      {{ $prevProduct ? 'hover:bg-white/20 hover:rounded-xl' : 'opacity-50 cursor-not-allowed' }}"
                title="محصول قبلی">
-                <span class="icon">→</span>
-                <span class="label">{{ $prevProduct ? $prevProduct->title : 'محصول قبلی' }}</span>
+                <span class="text-lg leading-none flex-shrink-0">→</span>
+                <span class="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{{ $prevProduct ? $prevProduct->title : 'محصول قبلی' }}</span>
             </a>
         </div>
 
         <div class="bg-gray-400 rounded-2xl px-2 py-1 text-white min-w-0 max-w-[45%]">
             <a href="{{ $nextProduct ? route('admin.product.save', $nextProduct->id) : '#' }}"
-               class="nav-btn next {{ !$nextProduct ? 'disabled' : '' }}"
+               class="inline-flex items-center gap-2 w-full px-3 py-1 text-white no-underline transition-all duration-300 min-w-0
+                      {{ $nextProduct ? 'hover:bg-white/20 hover:rounded-xl' : 'opacity-50 cursor-not-allowed' }}"
                title="محصول بعدی">
-                <span class="label">{{ $nextProduct ? $nextProduct->title : 'محصول بعدی' }}</span>
-                <span class="icon">←</span>
+                <span class="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{{ $nextProduct ? $nextProduct->title : 'محصول بعدی' }}</span>
+                <span class="text-lg leading-none flex-shrink-0">←</span>
             </a>
         </div>
     </div>
@@ -226,57 +41,59 @@
         {{-- دسته بندی با جستجو --}}
         <div class="sm:w-3/12 p-1">
             <small class="pr-2">دسته بندی</small>
-            <div class="searchable-select" x-data="{
+            <div class="relative w-full" x-data="{
                 open: false,
                 search: '',
                 selected: @entangle('categoryId'),
                 options: @js(\App\Models\Category::whereNotNull('parent_id')->pluck('title', 'id')->prepend('دسته بندی', '')->toArray()),
                 get filteredOptions() {
                     if (!this.search) return this.options;
+                    const q = this.search.toLowerCase();
                     return Object.fromEntries(
-                        Object.entries(this.options).filter(([key, value]) =>
-                            value.toLowerCase().includes(this.search.toLowerCase())
-                        )
+                        Object.entries(this.options).filter(([k, v]) => v.toLowerCase().includes(q))
                     );
                 },
-               selectOption(key) {
-                    this.selected = Number(key);
-                    this.search = '';
+                selectOption(key) {
                     this.open = false;
-                    $wire.set('categoryId', Number(key));
+                    this.search = '';
+                    this.selected = key;
+                    $wire.set('categoryId', key === '' ? null : Number(key));
                 }
             }">
-                <div class="relative">
-                    <div @click="open = !open"
-                         class="selected-display">
-                        <span x-text="options[selected] || 'انتخاب کنید'"></span>
-                        <svg class="arrow w-4 h-4 text-gray-400" :class="open ? 'open' : ''" fill="none"
-                             stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </div>
+                <div @click="open = !open"
+                     class="w-full min-h-[42px] flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-2 text-sm text-right cursor-pointer transition
+                            focus:outline-none focus:ring-2 focus:ring-pars-400/30"
+                     :class="open ? 'border-pars-400 ring-2 ring-pars-400/30' : 'border-gray-300 hover:border-pars-300'">
+                    <span x-text="options[selected] || 'انتخاب کنید'"
+                          :class="selected ? 'text-gray-800' : 'text-gray-400'"></span>
+                    <svg class="w-4 h-4 text-gray-400 flex-shrink-0 transition-transform duration-200"
+                         :class="open ? 'rotate-180' : ''"
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
 
-                    <div x-show="open" @click.away="open = false"
-                         class="dropdown-menu">
-                        <div class="dropdown-search">
-                            <input type="text"
-                                   x-model="search"
-                                   @click.stop
-                                   placeholder="جستجوی دسته بندی..."
-                                   class="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-sm focus:border-pars-500 focus:ring-1 focus:ring-pars-500">
-                        </div>
-                        <div class="dropdown-options">
-                            <template x-for="(label, key) in filteredOptions" :key="key">
-                                <div @click="selectOption(key)"
-                                     class="option-item"
-                                     :class="selected === key ? 'selected' : ''">
-                                    <span x-text="label"></span>
-                                </div>
-                            </template>
-                            <div x-show="Object.keys(filteredOptions).length === 0"
-                                 class="no-result">
-                                موردی یافت نشد
-                            </div>
+                <div x-show="open" x-cloak @click.away="open = false"
+                     x-transition.opacity.duration.150ms
+                     class="absolute z-[9999] left-0 right-0 mt-1.5 bg-white border border-gray-300 rounded-xl shadow-2xl overflow-hidden">
+                    <div class="p-2 border-b border-gray-100 bg-gray-50">
+                        <input type="text" x-model="search" @click.stop
+                               placeholder="جستجوی دسته بندی..."
+                               class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none
+                                      focus:border-pars-400 focus:ring-2 focus:ring-pars-400/20">
+                    </div>
+                    <div class="max-h-56 overflow-y-auto">
+                        <template x-for="[key, label] in Object.entries(filteredOptions)" :key="key">
+                            <div @click="selectOption(key)"
+                                 class="px-4 py-2.5 text-sm cursor-pointer transition-colors border-b border-gray-50 last:border-b-0"
+                                 :class="String(selected) === String(key)
+                                         ? 'bg-pars-50 text-pars-700 font-semibold'
+                                         : 'text-gray-700 hover:bg-gray-50'"
+                                 x-text="label"></div>
+                        </template>
+                        <div x-show="Object.keys(filteredOptions).length === 0"
+                             class="px-4 py-3 text-sm text-gray-400 text-center">
+                            موردی یافت نشد
                         </div>
                     </div>
                 </div>
@@ -289,57 +106,59 @@
         {{-- برند با جستجو --}}
         <div class="sm:w-3/12 p-1">
             <small class="pr-2">برند</small>
-            <div class="searchable-select" x-data="{
+            <div class="relative w-full" x-data="{
                 open: false,
                 search: '',
                 selected: @entangle('brandId'),
                 options: @js(\App\Models\Brand::where('status', true)->orderBy('order')->pluck('name', 'id')->prepend('انتخاب برند', '')->toArray()),
                 get filteredOptions() {
                     if (!this.search) return this.options;
+                    const q = this.search.toLowerCase();
                     return Object.fromEntries(
-                        Object.entries(this.options).filter(([key, value]) =>
-                            value.toLowerCase().includes(this.search.toLowerCase())
-                        )
+                        Object.entries(this.options).filter(([k, v]) => v.toLowerCase().includes(q))
                     );
                 },
                 selectOption(key) {
-                    this.selected = Number(key);
-                    this.search = '';
                     this.open = false;
-                    $wire.set('brandId', Number(key));
+                    this.search = '';
+                    this.selected = key;
+                    $wire.set('brandId', key === '' ? null : Number(key));
                 }
             }">
-                <div class="relative">
-                    <div @click="open = !open"
-                         class="selected-display">
-                        <span x-text="options[selected] || 'انتخاب کنید'"></span>
-                        <svg class="arrow w-4 h-4 text-gray-400" :class="open ? 'open' : ''" fill="none"
-                             stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </div>
+                <div @click="open = !open"
+                     class="w-full min-h-[42px] flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-2 text-sm text-right cursor-pointer transition
+                            focus:outline-none focus:ring-2 focus:ring-pars-400/30"
+                     :class="open ? 'border-pars-400 ring-2 ring-pars-400/30' : 'border-gray-300 hover:border-pars-300'">
+                    <span x-text="options[selected] || 'انتخاب کنید'"
+                          :class="selected ? 'text-gray-800' : 'text-gray-400'"></span>
+                    <svg class="w-4 h-4 text-gray-400 flex-shrink-0 transition-transform duration-200"
+                         :class="open ? 'rotate-180' : ''"
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
 
-                    <div x-show="open" @click.away="open = false"
-                         class="dropdown-menu">
-                        <div class="dropdown-search">
-                            <input type="text"
-                                   x-model="search"
-                                   @click.stop
-                                   placeholder="جستجوی برند..."
-                                   class="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-sm focus:border-pars-500 focus:ring-1 focus:ring-pars-500">
-                        </div>
-                        <div class="dropdown-options">
-                            <template x-for="(label, key) in filteredOptions" :key="key">
-                                <div @click="selectOption(key)"
-                                     class="option-item"
-                                     :class="selected === key ? 'selected' : ''">
-                                    <span x-text="label"></span>
-                                </div>
-                            </template>
-                            <div x-show="Object.keys(filteredOptions).length === 0"
-                                 class="no-result">
-                                موردی یافت نشد
-                            </div>
+                <div x-show="open" x-cloak @click.away="open = false"
+                     x-transition.opacity.duration.150ms
+                     class="absolute z-[9999] left-0 right-0 mt-1.5 bg-white border border-gray-300 rounded-xl shadow-2xl overflow-hidden">
+                    <div class="p-2 border-b border-gray-100 bg-gray-50">
+                        <input type="text" x-model="search" @click.stop
+                               placeholder="جستجوی برند..."
+                               class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none
+                                      focus:border-pars-400 focus:ring-2 focus:ring-pars-400/20">
+                    </div>
+                    <div class="max-h-56 overflow-y-auto">
+                        <template x-for="[key, label] in Object.entries(filteredOptions)" :key="key">
+                            <div @click="selectOption(key)"
+                                 class="px-4 py-2.5 text-sm cursor-pointer transition-colors border-b border-gray-50 last:border-b-0"
+                                 :class="String(selected) === String(key)
+                                         ? 'bg-pars-50 text-pars-700 font-semibold'
+                                         : 'text-gray-700 hover:bg-gray-50'"
+                                 x-text="label"></div>
+                        </template>
+                        <div x-show="Object.keys(filteredOptions).length === 0"
+                             class="px-4 py-3 text-sm text-gray-400 text-center">
+                            موردی یافت نشد
                         </div>
                     </div>
                 </div>
@@ -397,19 +216,50 @@
             </div>
 
             <div class="flex flex-wrap gap-2 mb-3 p-2 bg-gray-100 border border-gray-300 rounded-xl">
-                <button type="button" class="html-editor-btn" onclick="insertHtmlTag('description', 'p')">P</button>
-                <button type="button" class="html-editor-btn" onclick="insertHtmlTag('description', 'h1')">H1</button>
-                <button type="button" class="html-editor-btn" onclick="insertHtmlTag('description', 'h2')">H2</button>
-                <button type="button" class="html-editor-btn" onclick="insertHtmlTag('description', 'h3')">H3</button>
-                <button type="button" class="html-editor-btn" onclick="insertHtmlTag('description', 'h4')">H4</button>
-                <button type="button" class="html-editor-btn" onclick="insertImageTag('description')">IMG</button>
-                <button type="button" class="html-editor-btn" onclick="insertHtmlTag('description', 'strong')">B
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertHtmlTag('description', 'p')">P
                 </button>
-                <button type="button" class="html-editor-btn" onclick="insertHtmlTag('description', 'span')">SPAN
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertHtmlTag('description', 'h1')">H1
                 </button>
-                <button type="button" class="html-editor-btn" onclick="insertBrTag('description')">BR</button>
-                <button type="button" class="html-editor-btn" onclick="insertTableTag('description')">TABLE</button>
-                <button type="button" class="html-editor-btn" onclick="insertUlTag('description')">UL</button>
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertHtmlTag('description', 'h2')">H2
+                </button>
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertHtmlTag('description', 'h3')">H3
+                </button>
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertHtmlTag('description', 'h4')">H4
+                </button>
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertImageTag('description')">IMG
+                </button>
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertHtmlTag('description', 'strong')">B
+                </button>
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertHtmlTag('description', 'span')">SPAN
+                </button>
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertBrTag('description')">BR
+                </button>
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertTableTag('description')">TABLE
+                </button>
+                <button type="button"
+                        class="inline-flex items-center justify-center min-w-[42px] h-[34px] px-2.5 border border-gray-300 rounded-lg bg-white text-gray-700 text-xs font-bold cursor-pointer transition-all hover:bg-gray-100 hover:border-gray-400 active:scale-95"
+                        onclick="insertUlTag('description')">UL
+                </button>
             </div>
 
             <textarea
@@ -417,7 +267,9 @@
                     wire:model.live="description"
                     rows="15"
                     spellcheck="false"
-                    class="html-editor"
+                    class="w-full min-h-[260px] p-4 border border-gray-300 rounded-xl bg-gray-50 text-gray-800 font-mono text-sm leading-relaxed resize-y outline-none transition-all
+                           focus:border-transparent focus:ring-2 focus:ring-purple-300"
+                    dir="rtl"
                     placeholder="توضیحات را به صورت HTML اینجا بنویسید..."
             >{{ $description }}</textarea>
 
@@ -463,9 +315,9 @@
             <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
             @enderror
             @if($product->exists && $product->bulk_price)
-                <div class="price-history">
-                    <span>قبلی: {{ english_to_persian_num(number_format($product->bulk_price_previous ?? 0)) }} تومان</span>
-                    <span>بروزرسانی: {{ english_to_persian_num(verta($product->bulk_price_updated_at)->format('H:i - Y/m/d')) }}</span>
+                <div class="text-[0.7rem] text-gray-500 mt-0.5 pr-2 flex flex-wrap gap-x-2 gap-y-1">
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">قبلی: {{ english_to_persian_num(number_format($product->bulk_price_previous ?? 0)) }} تومان</span>
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">بروزرسانی: {{ english_to_persian_num(verta($product->bulk_price_updated_at)->format('H:i - Y/m/d')) }}</span>
                 </div>
             @endif
         </div>
@@ -485,9 +337,9 @@
             <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
             @enderror
             @if($product->exists && $product->price)
-                <div class="price-history">
-                    <span>قبلی: {{ english_to_persian_num(number_format($product->price_previous ?? 0)) }} تومان</span>
-                    <span>بروزرسانی: {{ english_to_persian_num(verta($product->price_updated_at)->format('H:i - Y/m/d')) }}</span>
+                <div class="text-[0.7rem] text-gray-500 mt-0.5 pr-2 flex flex-wrap gap-x-2 gap-y-1">
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">قبلی: {{ english_to_persian_num(number_format($product->price_previous ?? 0)) }} تومان</span>
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">بروزرسانی: {{ english_to_persian_num(verta($product->price_updated_at)->format('H:i - Y/m/d')) }}</span>
                 </div>
             @endif
         </div>
@@ -507,9 +359,9 @@
             <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
             @enderror
             @if($product->exists && $product->installment_price)
-                <div class="price-history">
-                    <span>قبلی: {{ english_to_persian_num(number_format($product->installment_price_previous ?? 0)) }} تومان</span>
-                    <span>بروزرسانی: {{ english_to_persian_num(verta($product->installment_price_updated_at)->format('H:i - Y/m/d')) }}</span>
+                <div class="text-[0.7rem] text-gray-500 mt-0.5 pr-2 flex flex-wrap gap-x-2 gap-y-1">
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">قبلی: {{ english_to_persian_num(number_format($product->installment_price_previous ?? 0)) }} تومان</span>
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">بروزرسانی: {{ english_to_persian_num(verta($product->installment_price_updated_at)->format('H:i - Y/m/d')) }}</span>
                 </div>
             @endif
         </div>
@@ -523,9 +375,9 @@
             <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
             @enderror
             @if($product->exists && $product->discounted_price)
-                <div class="price-history">
-                    <span>قبلی: {{ english_to_persian_num(number_format($product->discounted_price_previous ?? 0)) }} تومان</span>
-                    <span>بروزرسانی: {{ english_to_persian_num(verta($product->discounted_price_updated_at)->format('H:i - Y/m/d')) }}</span>
+                <div class="text-[0.7rem] text-gray-500 mt-0.5 pr-2 flex flex-wrap gap-x-2 gap-y-1">
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">قبلی: {{ english_to_persian_num(number_format($product->discounted_price_previous ?? 0)) }} تومان</span>
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">بروزرسانی: {{ english_to_persian_num(verta($product->discounted_price_updated_at)->format('H:i - Y/m/d')) }}</span>
                 </div>
             @endif
         </div>
@@ -539,9 +391,9 @@
             <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
             @enderror
             @if($product->exists && $product->discounted_installment_price)
-                <div class="price-history">
-                    <span>قبلی: {{ english_to_persian_num(number_format($product->discounted_installment_price_previous ?? 0)) }} تومان</span>
-                    <span>بروزرسانی: {{ english_to_persian_num(verta($product->discounted_installment_price_updated_at)->format('H:i - Y/m/d')) }}</span>
+                <div class="text-[0.7rem] text-gray-500 mt-0.5 pr-2 flex flex-wrap gap-x-2 gap-y-1">
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">قبلی: {{ english_to_persian_num(number_format($product->discounted_installment_price_previous ?? 0)) }} تومان</span>
+                    <span class="bg-gray-100 px-2 py-0.5 rounded-xl">بروزرسانی: {{ english_to_persian_num(verta($product->discounted_installment_price_updated_at)->format('H:i - Y/m/d')) }}</span>
                 </div>
             @endif
         </div>
@@ -564,7 +416,7 @@
         {{-- اندازه کارتن با جستجو --}}
         <div class="sm:w-6/12 p-1">
             <small class="pr-2">حداقل اندازه کارتن پستی</small>
-            <div class="searchable-select" x-data="{
+            <div class="relative w-full" x-data="{
                 open: false,
                 search: '',
                 selected: @entangle('size').defer,
@@ -582,50 +434,52 @@
                 },
                 get filteredOptions() {
                     if (!this.search) return this.options;
+                    const q = this.search.toLowerCase();
                     return Object.fromEntries(
-                        Object.entries(this.options).filter(([key, value]) =>
-                            value.toLowerCase().includes(this.search.toLowerCase())
-                        )
+                        Object.entries(this.options).filter(([k, v]) => v.toLowerCase().includes(q))
                     );
                 },
                 selectOption(key) {
-                    this.selected = key;
-                    this.search = '';
                     this.open = false;
+                    this.search = '';
+                    this.selected = key;
                     $wire.set('size', key);
                 }
             }">
-                <div class="relative">
-                    <div @click="open = !open"
-                         class="selected-display">
-                        <span x-text="options[selected] || 'انتخاب کنید'"></span>
-                        <svg class="arrow w-4 h-4 text-gray-400" :class="open ? 'open' : ''" fill="none"
-                             stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </div>
+                <div @click="open = !open"
+                     class="w-full min-h-[42px] flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-2 text-sm text-right cursor-pointer transition
+                            focus:outline-none focus:ring-2 focus:ring-pars-400/30"
+                     :class="open ? 'border-pars-400 ring-2 ring-pars-400/30' : 'border-gray-300 hover:border-pars-300'">
+                    <span x-text="options[selected] || 'انتخاب کنید'"
+                          :class="selected ? 'text-gray-800' : 'text-gray-400'"></span>
+                    <svg class="w-4 h-4 text-gray-400 flex-shrink-0 transition-transform duration-200"
+                         :class="open ? 'rotate-180' : ''"
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
 
-                    <div x-show="open" @click.away="open = false"
-                         class="dropdown-menu">
-                        <div class="dropdown-search">
-                            <input type="text"
-                                   x-model="search"
-                                   @click.stop
-                                   placeholder="جستجوی سایز کارتن..."
-                                   class="w-full rounded-xl border border-gray-300 px-3 py-1.5 text-sm focus:border-pars-500 focus:ring-1 focus:ring-pars-500">
-                        </div>
-                        <div class="dropdown-options">
-                            <template x-for="(label, key) in filteredOptions" :key="key">
-                                <div @click="selectOption(key)"
-                                     class="option-item"
-                                     :class="selected === key ? 'selected' : ''">
-                                    <span x-text="label"></span>
-                                </div>
-                            </template>
-                            <div x-show="Object.keys(filteredOptions).length === 0"
-                                 class="no-result">
-                                موردی یافت نشد
-                            </div>
+                <div x-show="open" x-cloak @click.away="open = false"
+                     x-transition.opacity.duration.150ms
+                     class="absolute z-[9999] left-0 right-0 mt-1.5 bg-white border border-gray-300 rounded-xl shadow-2xl overflow-hidden">
+                    <div class="p-2 border-b border-gray-100 bg-gray-50">
+                        <input type="text" x-model="search" @click.stop
+                               placeholder="جستجوی سایز کارتن..."
+                               class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none
+                                      focus:border-pars-400 focus:ring-2 focus:ring-pars-400/20">
+                    </div>
+                    <div class="max-h-56 overflow-y-auto">
+                        <template x-for="[key, label] in Object.entries(filteredOptions)" :key="key">
+                            <div @click="selectOption(key)"
+                                 class="px-4 py-2.5 text-sm cursor-pointer transition-colors border-b border-gray-50 last:border-b-0"
+                                 :class="String(selected) === String(key)
+                                         ? 'bg-pars-50 text-pars-700 font-semibold'
+                                         : 'text-gray-700 hover:bg-gray-50'"
+                                 x-text="label"></div>
+                        </template>
+                        <div x-show="Object.keys(filteredOptions).length === 0"
+                             class="px-4 py-3 text-sm text-gray-400 text-center">
+                            موردی یافت نشد
                         </div>
                     </div>
                 </div>
@@ -799,130 +653,130 @@
             <livewire:admin.product.upload :product="$product"/>
         </div>
     @endif
-</div>
 
-{{-- اسکریپت ویرایشگر HTML --}}
-<script>
-    function getHtmlEditor(editorId) {
-        return document.getElementById(editorId);
-    }
+    {{-- اسکریپت ویرایشگر HTML --}}
+    <script>
+        function getHtmlEditor(editorId) {
+            return document.getElementById(editorId);
+        }
 
-    function notifyHtmlEditor(editor) {
-        editor.dispatchEvent(new Event('input', {bubbles: true}));
-        editor.focus();
-    }
+        function notifyHtmlEditor(editor) {
+            editor.dispatchEvent(new Event('input', {bubbles: true}));
+            editor.focus();
+        }
 
-    function insertHtmlTag(editorId, tag) {
-        const editor = getHtmlEditor(editorId);
-        if (!editor) return;
+        function insertHtmlTag(editorId, tag) {
+            const editor = getHtmlEditor(editorId);
+            if (!editor) return;
 
-        const start = editor.selectionStart;
-        const end = editor.selectionEnd;
-        const selectedText = editor.value.substring(start, end);
-        const html = selectedText.length > 0
-            ? '<' + tag + '>' + selectedText + '</' + tag + '>'
-            : '<' + tag + '></' + tag + '>';
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            const selectedText = editor.value.substring(start, end);
+            const html = selectedText.length > 0
+                ? '<' + tag + '>' + selectedText + '</' + tag + '>'
+                : '<' + tag + '></' + tag + '>';
 
-        editor.setRangeText(html, start, end, 'end');
-        notifyHtmlEditor(editor);
-    }
+            editor.setRangeText(html, start, end, 'end');
+            notifyHtmlEditor(editor);
+        }
 
-    function insertImageTag(editorId) {
-        const editor = getHtmlEditor(editorId);
-        if (!editor) return;
+        function insertImageTag(editorId) {
+            const editor = getHtmlEditor(editorId);
+            if (!editor) return;
 
-        const start = editor.selectionStart;
-        const end = editor.selectionEnd;
-        const selectedText = editor.value.substring(start, end);
-        const html = selectedText.length > 0
-            ? '<img src="' + selectedText + '" alt="" class="article-image">'
-            : '<img src="" alt="" class="article-image">';
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            const selectedText = editor.value.substring(start, end);
+            const html = selectedText.length > 0
+                ? '<img src="' + selectedText + '" alt="" class="article-image">'
+                : '<img src="" alt="" class="article-image">';
 
-        editor.setRangeText(html, start, end, 'end');
-        notifyHtmlEditor(editor);
-    }
+            editor.setRangeText(html, start, end, 'end');
+            notifyHtmlEditor(editor);
+        }
 
-    function insertBrTag(editorId) {
-        const editor = getHtmlEditor(editorId);
-        if (!editor) return;
+        function insertBrTag(editorId) {
+            const editor = getHtmlEditor(editorId);
+            if (!editor) return;
 
-        const start = editor.selectionStart;
-        const end = editor.selectionEnd;
-        editor.setRangeText('<br>', start, end, 'end');
-        notifyHtmlEditor(editor);
-    }
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            editor.setRangeText('<br>', start, end, 'end');
+            notifyHtmlEditor(editor);
+        }
 
-    function insertUlTag(editorId) {
-        const editor = getHtmlEditor(editorId);
-        if (!editor) return;
+        function insertUlTag(editorId) {
+            const editor = getHtmlEditor(editorId);
+            if (!editor) return;
 
-        const start = editor.selectionStart;
-        const end = editor.selectionEnd;
-        const selectedText = editor.value.substring(start, end);
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            const selectedText = editor.value.substring(start, end);
 
-        const html = selectedText.length > 0
-            ? `<ul>
+            const html = selectedText.length > 0
+                ? `<ul>
     <li>${selectedText}</li>
     <li>مورد دوم</li>
     <li>مورد سوم</li>
 </ul>`
-            : `<ul>
+                : `<ul>
     <li>مورد اول</li>
     <li>مورد دوم</li>
     <li>مورد سوم</li>
 </ul>`;
 
-        editor.setRangeText(html, start, end, 'end');
-        notifyHtmlEditor(editor);
-    }
+            editor.setRangeText(html, start, end, 'end');
+            notifyHtmlEditor(editor);
+        }
 
-    function insertTableTag(editorId) {
-        const editor = getHtmlEditor(editorId);
-        if (!editor) return;
+        function insertTableTag(editorId) {
+            const editor = getHtmlEditor(editorId);
+            if (!editor) return;
 
-        const start = editor.selectionStart;
-        const end = editor.selectionEnd;
-        const selectedText = editor.value.substring(start, end);
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            const selectedText = editor.value.substring(start, end);
 
-        const html = selectedText.length > 0
-            ? `<table>
-    <thead>
-        <tr>
-            <th>${selectedText}</th>
-            <th>عنوان</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>مقدار</td>
-            <td>مقدار</td>
-        </tr>
-        <tr>
-            <td>مقدار</td>
-            <td>مقدار</td>
-        </tr>
-    </tbody>
-</table>`
-            : `<table>
-    <thead>
-        <tr>
-            <th>عنوان ۱</th>
-            <th>عنوان ۲</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>مقدار</td>
-            <td>مقدار</td>
-        </tr>
-        <tr>
-            <td>مقدار</td>
-            <td>مقدار</td>
-        </tr>
-    </tbody>
-</table>`;
+            const html = selectedText.length > 0
+                ? `<table>
+                <thead>
+                    <tr>
+                        <th>${selectedText}</th>
+                        <th>عنوان</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>مقدار</td>
+                        <td>مقدار</td>
+                    </tr>
+                    <tr>
+                        <td>مقدار</td>
+                        <td>مقدار</td>
+                    </tr>
+                </tbody>
+                </table>`
+                            : `<table>
+                <thead>
+                    <tr>
+                        <th>عنوان ۱</th>
+                        <th>عنوان ۲</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>مقدار</td>
+                        <td>مقدار</td>
+                    </tr>
+                    <tr>
+                        <td>مقدار</td>
+                        <td>مقدار</td>
+                    </tr>
+                </tbody>
+            </table>`;
 
-        editor.setRangeText(html, start, end, 'end');
-        notifyHtmlEditor(editor);
-    }
-</script>
+            editor.setRangeText(html, start, end, 'end');
+            notifyHtmlEditor(editor);
+        }
+    </script>
+</div>

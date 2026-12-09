@@ -1,6 +1,7 @@
 @push('meta')
     <meta name="robots" content="noindex, follow">
 @endpush
+
 <div
         x-data="{ showPopup: @entangle('showPopup').live }"
         x-cloak
@@ -62,7 +63,7 @@
     <div class="lg:flex ">
         @if($selectedAddress)
             <div class="w-full lg:w-1/3">
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-20">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-visible sticky top-20">
                     <div class="p-4 border-b border-gray-100 bg-gray-50/50">
                         <div class="flex items-center justify-between cursor-pointer" @click="showPopup = true">
                             <div class="flex items-center gap-2">
@@ -123,7 +124,7 @@
             </div>
         @else
             <div class="w-full lg:w-1/3">
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-20">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-visible sticky top-20">
                     <div class="border-b border-gray-100 bg-gray-50/50 px-5 py-4">
                         <div class="flex items-center gap-2">
                             <svg class="w-5 h-5 text-pars-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -154,32 +155,144 @@
                                     class="text-red-500 text-xs mt-1">{{ english_to_persian_num($message) }}</p> @enderror
                         </div>
 
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">استان <span
-                                        class="text-red-500">*</span></label>
-                            <select wire:model.live="province_id"
-                                    class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:border-pars-400 focus:ring-1 focus:ring-pars-400">
-                                <option value="">استان خود را انتخاب کنید</option>
-                                @foreach(\App\Models\Province::all() as $province)
-                                    <option value="{{ $province->id }}">{{ $province->name }}</option>
-                                @endforeach
-                            </select>
-                            @error('province_id') <p
-                                    class="text-red-500 text-xs mt-1">{{ english_to_persian_num($message) }}</p> @enderror
+                        {{-- استان --}}
+                        <div class="sm:w-full p-1">
+                            <small class="pr-2">استان <span class="text-red-500">*</span></small>
+
+                            <div class="relative w-full" x-data="{
+                                open: false,
+                                search: '',
+                                selected: @entangle('province_id').live,
+                                options: @js(\App\Models\Province::orderBy('name')->pluck('name', 'id')->toArray()),
+                                get filteredOptions() {
+                                    if (!this.search) return this.options;
+                                    const q = this.search.toLowerCase();
+                                    return Object.fromEntries(
+                                        Object.entries(this.options).filter(([k, v]) => v.toLowerCase().includes(q))
+                                    );
+                                },
+                                selectOption(key) {
+                                    this.open = false;
+                                    this.search = '';
+                                    this.selected = key;
+                                    $wire.set('province_id', key === '' ? null : String(key));
+                                }
+                            }">
+
+                                <button type="button" @click="open = !open"
+                                        class="w-full min-h-[42px] flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-2 text-sm text-right transition
+                                               focus:outline-none focus:ring-2 focus:ring-pars-400/30"
+                                        :class="open ? 'border-pars-400 ring-2 ring-pars-400/30' : 'border-gray-300 hover:border-pars-300'">
+                                    <span x-text="options[selected] || 'انتخاب کنید'"
+                                          :class="selected ? 'text-gray-800' : 'text-gray-400'"></span>
+                                    <svg class="w-4 h-4 text-gray-400 flex-shrink-0 transition-transform duration-200"
+                                         :class="open ? 'rotate-180' : ''"
+                                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                    </svg>
+                                </button>
+
+                                <div x-show="open" x-cloak @click.away="open = false"
+                                     x-transition.opacity.duration.150ms
+                                     class="absolute z-[9999] left-0 right-0 mt-1.5 bg-white border border-gray-300 rounded-xl shadow-2xl overflow-hidden">
+
+                                    <div class="p-2 border-b border-gray-100 bg-gray-50">
+                                        <input type="text" x-model="search" @click.stop
+                                               placeholder="جستجوی استان..."
+                                               class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none
+                                                      focus:border-pars-400 focus:ring-2 focus:ring-pars-400/20">
+                                    </div>
+
+                                    <div class="max-h-56 overflow-y-auto">
+                                        <template x-for="[key, label] in Object.entries(filteredOptions)" :key="key">
+                                            <div @click="selectOption(key)"
+                                                 class="px-4 py-2.5 text-sm cursor-pointer transition-colors border-b border-gray-50 last:border-b-0"
+                                                 :class="String(selected) === String(key)
+                                                         ? 'bg-pars-50 text-pars-700 font-semibold'
+                                                         : 'text-gray-700 hover:bg-gray-50'"
+                                                 x-text="label"></div>
+                                        </template>
+                                        <div x-show="Object.keys(filteredOptions).length === 0"
+                                             class="px-4 py-3 text-sm text-gray-400 text-center">
+                                            موردی یافت نشد
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @error('province_id')
+                            <span class="text-xs text-red-500 ">{{ $message }}</span>
+                            @enderror
                         </div>
 
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">شهر <span
-                                        class="text-red-500">*</span></label>
-                            <select wire:model.live="city_id"
-                                    class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:border-pars-400 focus:ring-1 focus:ring-pars-400">
-                                <option value="">شهر خود را انتخاب کنید</option>
-                                @foreach($cities as $city)
-                                    <option value="{{ $city->id }}">{{ $city->name }}</option>
-                                @endforeach
-                            </select>
-                            @error('city_id') <p
-                                    class="text-red-500 text-xs mt-1">{{ english_to_persian_num($message) }}</p> @enderror
+                        {{-- شهر --}}
+                        <div class="sm:w-full p-1" wire:key="city-select-{{ $province_id }}">
+                            <small class="pr-2">شهر <span class="text-red-500">*</span></small>
+
+                            <div class="relative w-full" x-data="{
+                                open: false,
+                                search: '',
+                                selected: @entangle('city_id').live,
+                                options: @js(collect($cities)->pluck('name', 'id')->toArray()),
+                                get filteredOptions() {
+                                    if (!this.search) return this.options;
+                                    const q = this.search.toLowerCase();
+                                    return Object.fromEntries(
+                                        Object.entries(this.options).filter(([k, v]) => v.toLowerCase().includes(q))
+                                    );
+                                },
+                                selectOption(key) {
+                                    this.open = false;
+                                    this.search = '';
+                                    this.selected = key;
+                                    $wire.set('city_id', key === '' ? null : String(key));
+                                }
+                            }">
+
+                                <button type="button" @click="open = !open"
+                                        class="w-full min-h-[42px] flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-2 text-sm text-right transition
+                                               focus:outline-none focus:ring-2 focus:ring-pars-400/30"
+                                        :class="open ? 'border-pars-400 ring-2 ring-pars-400/30' : 'border-gray-300 hover:border-pars-300'">
+                                    <span x-text="options[selected] || 'انتخاب کنید'"
+                                          :class="selected ? 'text-gray-800' : 'text-gray-400'"></span>
+                                    <svg class="w-4 h-4 text-gray-400 flex-shrink-0 transition-transform duration-200"
+                                         :class="open ? 'rotate-180' : ''"
+                                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                    </svg>
+                                </button>
+
+                                <div x-show="open" x-cloak @click.away="open = false"
+                                     x-transition.opacity.duration.150ms
+                                     class="absolute z-[9999] left-0 right-0 mt-1.5 bg-white border border-gray-300 rounded-xl shadow-2xl overflow-hidden">
+
+                                    <div class="p-2 border-b border-gray-100 bg-gray-50">
+                                        <input type="text" x-model="search" @click.stop
+                                               placeholder="جستجوی شهر..."
+                                               class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none
+                                                      focus:border-pars-400 focus:ring-2 focus:ring-pars-400/20">
+                                    </div>
+
+                                    <div class="max-h-56 overflow-y-auto">
+                                        <template x-for="[key, label] in Object.entries(filteredOptions)" :key="key">
+                                            <div @click="selectOption(key)"
+                                                 class="px-4 py-2.5 text-sm cursor-pointer transition-colors border-b border-gray-50 last:border-b-0"
+                                                 :class="String(selected) === String(key)
+                                                         ? 'bg-pars-50 text-pars-700 font-semibold'
+                                                         : 'text-gray-700 hover:bg-gray-50'"
+                                                 x-text="label"></div>
+                                        </template>
+                                        <div x-show="Object.keys(filteredOptions).length === 0"
+                                             class="px-4 py-3 text-sm text-gray-400 text-center">
+                                            موردی یافت نشد
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @error('city_id')
+                            <span class="text-xs text-red-500 ">{{ $message }}</span>
+                            @enderror
                         </div>
 
                         <div>
@@ -236,8 +349,6 @@
 
                 <div class="p-5 space-y-3 min-h-[180px]">
                     @if($sum < $free_shipping_threshold)
-                        {{-- حالت: حد نصاب نرسیده - نمایش ۴ گزینه اول --}}
-
                         {{-- ۱. پست پیشتاز کرایه در مقصد (post_cod) --}}
                         <label class="flex items-center justify-between bg-white px-4 py-3 rounded-xl border-2 cursor-pointer transition-all duration-200"
                                :class="shipping_method === 'post_cod' ? 'border-pars-500 bg-pars-50' : 'border-gray-200 hover:border-pars-300'">
