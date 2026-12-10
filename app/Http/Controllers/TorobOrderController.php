@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Log;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use Throwable;
@@ -23,10 +22,6 @@ class TorobOrderController extends Controller
         try {
             $decoded = $this->verifyToken($request);
         } catch (Throwable $e) {
-            Log::warning('Torob Order API: Authentication failed', [
-                'message' => $e->getMessage(),
-                'ip'      => $request->ip(),
-            ]);
             return $this->jsonResponse(['error' => 'unauthorized: ' . $e->getMessage()], 401);
         }
 
@@ -71,17 +66,7 @@ class TorobOrderController extends Controller
             ->with(['items.product', 'transactions'])
             ->get();
 
-        // لاگ برای مانیتورینگ
-        Log::info('Torob orders query', [
-            'request_host'     => $request->getHost(),
-            'http_host'        => $request->getHttpHost(),
-            'header_host'      => $request->header('Host'),
-            'x_forwarded_host' => $request->header('X-Forwarded-Host'),
-            'aud'              => $decoded->aud ?? null,
-            'shop_domain'      => $shopDomain,
-            'since'            => $sinceForDatabase,
-            'count'            => $orders->count(),
-        ]);
+
 
         // ۶. تبدیل داده‌ها به فرمت مورد انتظار ترب
         $data = $orders

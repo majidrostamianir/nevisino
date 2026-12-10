@@ -8,7 +8,6 @@ use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class TapinClient
@@ -110,17 +109,9 @@ class TapinClient
 
     protected function post(string $path, array $payload): array
     {
-        $startedAt = microtime(true);
-
-        $this->log('info', "→ POST {$path}", ['payload' => $payload]);
-
         try {
             $response = $this->http()->post($path, $payload);
         } catch (ConnectionException $e) {
-            $this->log('error', "✗ connection error on {$path}", [
-                'error'       => $e->getMessage(),
-                'duration_ms' => $this->ms($startedAt),
-            ]);
             throw new TapinException(
                 "اتصال به تاپین برقرار نشد: {$e->getMessage()}",
                 null,
@@ -128,25 +119,16 @@ class TapinClient
                 $e
             );
         } catch (Throwable $e) {
-            $this->log('error', "✗ unexpected error on {$path}", [
-                'error'       => $e->getMessage(),
-                'duration_ms' => $this->ms($startedAt),
-            ]);
             throw new TapinException("خطای غیرمنتظره در تماس با تاپین", null, null, $e);
         }
 
-        return $this->handleResponse($path, $response, $startedAt);
+        return $this->handleResponse($path, $response);
     }
 
-    protected function handleResponse(string $path, Response $response, float $startedAt): array
+    protected function handleResponse(string $path, Response $response): array
     {
         if ($response->failed()) {
             $body = $this->safeJson($response);
-            $this->log('error', "✗ HTTP error on {$path}", [
-                'http_status' => $response->status(),
-                'body'        => $body,
-                'duration_ms' => $this->ms($startedAt),
-            ]);
 
             $message = data_get($body, 'returns.message')
                 ?? data_get($body, 'message')
@@ -157,9 +139,6 @@ class TapinClient
 
         $body = $this->safeJson($response);
         if (!is_array($body)) {
-            $this->log('error', "✗ invalid JSON on {$path}", [
-                'raw' => substr($response->body(), 0, 500),
-            ]);
             throw new TapinException(
                 "پاسخ تاپین JSON معتبر نبود",
                 $response->status(),
@@ -170,17 +149,8 @@ class TapinClient
         $status = data_get($body, 'returns.status');
         if ($status !== null && (int) $status !== 200) {
             $message = data_get($body, 'returns.message', 'خطای نامشخص تاپین');
-            $this->log('warning', "✗ logical error on {$path}", [
-                'status'  => $status,
-                'message' => $message,
-                'body'    => $body,
-            ]);
             throw new TapinException($message, $response->status(), $body);
         }
-
-        $this->log('info', "✓ success on {$path}", [
-            'duration_ms' => $this->ms($startedAt),
-        ]);
 
         return $body;
     }
@@ -193,15 +163,5 @@ class TapinClient
         } catch (Throwable) {
             return null;
         }
-    }
-
-    protected function ms(float $startedAt): int
-    {
-        return (int) ((microtime(true) - $startedAt) * 1000);
-    }
-
-    protected function log(string $level, string $message, array $context = []): void
-    {
-        Log::channel('tapin')->{$level}($message, $context);
     }
 }
