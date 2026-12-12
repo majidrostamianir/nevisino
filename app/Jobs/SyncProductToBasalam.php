@@ -26,7 +26,8 @@ class SyncProductToBasalam implements ShouldQueue
     public function __construct(
         public Product $product,
         public bool $updateOnly = false,
-        public bool $skipPhotos = false
+        public bool $skipPhotos = false,
+        public bool $forceUpdate = false
     ) {}
 
     /**
@@ -123,8 +124,7 @@ class SyncProductToBasalam implements ShouldQueue
             ['status' => 'pending']
         );
 
-        // اگر قبلاً سینک شده و تغییری نکرده، skip
-        if ($this->isAlreadyUpToDate($listing, $product)) {
+        if (!$this->forceUpdate && $this->isAlreadyUpToDate($listing, $product)) {
             return;
         }
 
@@ -237,8 +237,7 @@ class SyncProductToBasalam implements ShouldQueue
             ['status' => 'pending']
         );
 
-        // اگر قبلاً سینک شده و تغییری نکرده، skip
-        if ($this->isAlreadyUpToDate($listing, $product, $variant)) {
+        if (!$this->forceUpdate && $this->isAlreadyUpToDate($listing, $product, $variant)) {
             return;
         }
 

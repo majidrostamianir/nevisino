@@ -42,14 +42,18 @@
             <option value="none">بدون سینک</option>
         </select>
 
-
-
-        <label class="flex items-center gap-2 text-sm bg-white border rounded-lg px-3 py-2">
-            <input type="checkbox" wire:model="skipPhotos" class="rounded"/>
+        <label class="flex items-center gap-2 text-sm bg-white border rounded-lg px-3 py-2 cursor-pointer">
+            <input type="checkbox" wire:model.live="skipPhotos" class="rounded"/>
             بدون آپلود عکس
         </label>
 
+        <label class="flex items-center gap-2 text-sm bg-white border rounded-lg px-3 py-2 cursor-pointer">
+            <input type="checkbox" wire:model.live="forceStock" class="rounded"/>
+            📦 موجودی اجباری = ۱
+        </label>
+
         <div class="flex-1"></div>
+
         <div class="flex items-center gap-2 bg-white border rounded-lg px-3 py-2">
             <span class="text-sm text-gray-600">📈 درصد سود:</span>
             <input type="number"
@@ -79,19 +83,9 @@
                 class="cursor-pointer bg-gray-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-gray-700">
             ریست ناموفق‌ها
         </button>
-        <div class="flex items-center gap-2 bg-white border rounded-lg px-3 py-2">
-            <span class="text-sm text-gray-600">📦 موجودی اجباری:</span>
-            <input type="number"
-                   wire:model="forceStock"
-                   wire:blur="saveForceStock"
-                   placeholder="واقعی"
-                   min="0"
-                   class="w-24 rounded-lg border-gray-300 text-sm py-1 px-2 text-center">
-            <span class="text-xs text-gray-400">(خالی = واقعی)</span>
-        </div>
     </div>
 
-    {{-- جدول --}}
+    {{-- جدول (بدون تغییر) --}}
     <div class="overflow-x-scroll rounded-lg shadow">
         <table class="min-w-full text-right bg-pars-100">
             <thead>
@@ -114,7 +108,7 @@
             <tbody>
             @forelse ($products as $product)
                 @php
-                    $hasVariants = $product->variants()->exists();
+                    $hasVariants = $product->variants->isNotEmpty();
                     $mainListing  = $product->basalamProducts->whereNull('product_variant_id')->first();
                     $mainStatus   = $mainListing?->status;
                     $mainBasalamId = $mainListing?->basalam_product_id;
@@ -122,7 +116,6 @@
                     $mainLastSync = $mainListing?->synced_at;
                 @endphp
 
-                {{-- ردیف اصلی: محصول --}}
                 <tr class="border-b border-gray-200 transition-colors hover:bg-gray-50 {{ in_array($product->id, $selected) ? 'bg-blue-50' : ($loop->even ? 'bg-gray-50/50' : 'bg-white') }}">
                     <td class="px-4 py-3">
                         <input type="checkbox" wire:model.live="selected" value="{{ $product->id }}"/>
@@ -173,7 +166,6 @@
                     </td>
                 </tr>
 
-                {{-- ردیف‌های واریانت --}}
                 @if ($hasVariants)
                     @foreach ($product->variants as $variant)
                         @php
