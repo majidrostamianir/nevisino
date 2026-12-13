@@ -484,13 +484,22 @@ class SyncProductToBasalam implements ShouldQueue
         ];
     }
 
-    protected function calculateBasalamPrice(int $price): int
+    protected function calculateBasalamPrice(int $priceToman): int
     {
-        $percent = (float) \Cache::get('basalam_profit_percent', 9);
+        $percent = (float) \Cache::get('basalam_profit_percent', 10);
 
-        $withProfit = $price * (1 + $percent / 100) * 10;
+        if ($percent > 0 && $percent < 1) {
+            $percent *= 100;
+        }
+        $percent = max(0, min($percent, 100));
 
-        return (int) (ceil($withProfit / 10000) * 10000);
+        $priceRial  = $priceToman * 10;
+        $withProfit = $priceRial * (1 + $percent / 100);
+
+        // ✅ حذف خطای اعشاری قبل از ceil
+        $withProfit = round($withProfit, 2);
+
+        return (int) (ceil($withProfit / 1000) * 1000);
     }
 
     protected function buildVariantProductData(

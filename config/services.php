@@ -55,4 +55,7 @@ return [
             'success_paid' => env('IPPANEL_PATTERN_SUCCESS_PAID'),
         ],
     ],
+    'basalam' => [
+        'webhook_token' => env('BASALAM_WEBHOOK_TOKEN'),
+    ],
 ];

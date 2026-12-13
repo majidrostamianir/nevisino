@@ -132,7 +132,13 @@ return [
             'level'  => 'info',
             'days'   => 14,
         ],
-
+        'telegram' => [
+            'driver'               => 'daily',
+            'path'                 => storage_path('logs/telegram.log'),
+            'level'                => 'debug',
+            'days'                 => 14,
+            'replace_placeholders' => true,
+        ],
     ],
 
 ];
