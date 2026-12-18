@@ -463,9 +463,9 @@ class SyncProductToBasalam implements ShouldQueue
 
             'sku' => 'bslm_' . $product->id,
 
-            'weight' => max(100, (int) ($product->weight ?? 500)),
+            'weight' => (int) ($product->weight ?? 5),
 
-            'package_weight' => max(200, (int) ($product->weight ?? 500) + 100),
+            'package_weight' => (int) ($product->weight ?? 5) <= 700 ? 100 : 200,
 
             'unit_quantity' => 1,
 
@@ -545,9 +545,9 @@ class SyncProductToBasalam implements ShouldQueue
 
             'sku' => 'bslm_' . $product->id . '_' . $variant->id,
 
-            'weight' => max(100, (int) ($product->weight ?? 500)),
+            'weight' => (int) ($product->weight ?? 5),
 
-            'package_weight' => max(200, (int) ($product->weight ?? 500) + 100),
+            'package_weight' => (int) ($product->weight ?? 5) <= 700 ? 100 : 200,
 
             'unit_quantity' => 1,
 

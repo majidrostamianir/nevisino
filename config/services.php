@@ -57,5 +57,7 @@ return [
     ],
     'basalam' => [
         'webhook_token' => env('BASALAM_WEBHOOK_TOKEN'),
+        'access_token'  => env('BASALAM_ACCESS_TOKEN'),
+        'refresh_token' => env('BASALAM_REFRESH_TOKEN'),
     ],
 ];

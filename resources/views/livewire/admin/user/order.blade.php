@@ -33,8 +33,7 @@
                             {{-- وضعیت سفارش --}}
                             @switch($order->status)
                                 @case('pending')
-                                    @if($order->transactions()->where('payment_gateway','card')->where('status','pending')->exists())
-                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 rounded-full">
+                                    @if($order->transactions()->whereIn('payment_gateway', ['card', 'basalam'])->where('status', 'pending')->exists())                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 rounded-full">
                                             <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
                                             <span class="text-blue-600 font-bold text-sm">در انتظار تایید پشتیبانی</span>
                                         </div>
@@ -397,7 +396,7 @@
                                                 <div class="flex items-center gap-3">
                                                     @switch($value->status)
                                                         @case('pending')
-                                                            @if($value->payment_gateway == 'card')
+                                                            @if(in_array($value->payment_gateway, ['card', 'basalam']))
                                                                 <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
                                                                 <span class="text-blue-600 text-sm font-medium">در انتظار تایید</span>
                                                             @else
@@ -424,6 +423,7 @@
                                                     <span class="text-gray-500">
                                                         @switch($value->payment_gateway)
                                                             @case('card') کارت به کارت @break
+                                                            @case('basalam') باسلام @break
                                                             @case('torobpay') ترب‌پی @break
                                                             @default درگاه بانکی
                                                         @endswitch
