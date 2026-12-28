@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Components;
 
+use App\Helpers\PriceHelper;
 use App\Models\Url;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
@@ -13,7 +14,6 @@ class ProductCarousel extends Component
     protected $url;
     public $title;
 
-    /** کش URL عکس‌ها در هر ریکوئست */
     protected array $imageCache = [];
 
     public function mount()
@@ -24,16 +24,27 @@ class ProductCarousel extends Component
 
     public function render()
     {
-        $products = $this->url->products;
+        $products = $this->url->products->map(function ($product) {
+            $hasDiscount = PriceHelper::hasDiscount($product);
 
-        $imageUrls = [];
-        foreach ($products as $product) {
-            $imageUrls[$product->id] = $this->getImageUrls($product->id);
-        }
+            return [
+                'id'           => $product->id,
+                'title'        => english_to_persian_num($product->title),
+                'url'          => route('product-page', [
+                    'title' => $product->dashed_url,
+                    'npi'   => $product->id,
+                ]),
+                'images'       => $this->getImageUrls($product->id),
+                'has_discount' => $hasDiscount,
+                'price'        => english_to_persian_num(number_format(PriceHelper::getProductPrice($product))),
+                'base_price'   => $hasDiscount
+                    ? english_to_persian_num(number_format(PriceHelper::getBasePrice($product)))
+                    : null,
+            ];
+        });
 
         return view('livewire.components.product-carousel', [
-            'products'  => $products,
-            'imageUrls' => $imageUrls,
+            'products' => $products,
         ]);
     }
 
@@ -50,11 +61,9 @@ class ProductCarousel extends Component
             return $this->imageCache[$productId] = [];
         }
 
-        $urls = array_map(
+        return $this->imageCache[$productId] = array_map(
             fn ($f) => asset('storage/' . ltrim($f, '/')),
             $disk->files($path)
         );
-
-        return $this->imageCache[$productId] = $urls;
     }
 }
