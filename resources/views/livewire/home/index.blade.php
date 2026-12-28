@@ -5,7 +5,7 @@
 
     @include('livewire.components.features')
 
-    <livewire:components.product-carousel
+    <livewire:components.variant-carousel
             wire:key="carousel-pencil"
             dashed_url="مداد-رنگی-اتودی"
             description="با نوک قابل تعویض"
