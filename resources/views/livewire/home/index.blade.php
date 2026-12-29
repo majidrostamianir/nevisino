@@ -10,28 +10,32 @@
             dashed_url="مداد-رنگی-اتودی"
             description="با نوک قابل تعویض"
     />
-    <livewire:components.banner-grid />
+    <livewire:components.banner-grid/>
 
-<livewire:components.product-carousel
+    <livewire:components.circle-category/>
+
+    <livewire:components.product-carousel
             wire:key="carousel-pencil"
             dashed_url="مداد-رنگی"
             description="با نوک قابل تعویض"
     />
-    <livewire:components.banner-grid />
+    <livewire:components.best-sellers/>
 
-<livewire:components.product-carousel
+    <livewire:components.banner-grid/>
+
+    <livewire:components.product-carousel
             wire:key="carousel-pencil"
             dashed_url="مداد-رنگی-جعبه-فلزی"
             description="با نوک قابل تعویض"
     />
-    <livewire:components.banner-grid />
+    <livewire:components.banner-grid/>
 
-<livewire:components.product-carousel
+    <livewire:components.product-carousel
             wire:key="carousel-pencil"
             dashed_url="مداد-رنگی-36-رنگ"
             description="با نوک قابل تعویض"
     />
 
-    <livewire:components.banner-grid />
+    <livewire:components.banner-grid/>
 
 </div>

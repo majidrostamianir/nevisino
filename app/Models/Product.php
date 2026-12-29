@@ -130,4 +130,8 @@ class Product extends Model
     {
         return $this->basalamProduct?->basalam_product_id;
     }
+    public function orderItems()
+    {
+        return $this->hasMany(\App\Models\OrderItem::class, 'product_id');
+    }
 }

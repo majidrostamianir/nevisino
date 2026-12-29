@@ -1,4 +1,4 @@
-<div class="relative border border-slate-300 shadow-xs mb-8 px-4 rounded-2xl"
+<div class="relative border border-slate-300 shadow-xs mb-16 px-4 rounded-2xl"
      x-data="{
         scrollLeft(el)  { el.scrollBy({ left: -280, behavior: 'smooth' }); },
         scrollRight(el) { el.scrollBy({ left:  280, behavior: 'smooth' }); }
